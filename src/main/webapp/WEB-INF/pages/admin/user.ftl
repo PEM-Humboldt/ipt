@@ -152,18 +152,13 @@
                 <div class="row mx-auto" style="width: 400px;">
                     <select multiple="multiple" id="user.grantedAccessTo" name="user.grantedAccessTo">
                         <#if "${newUser!}"=="yes" || ("${newUser!}"=="no" && !user.email?ends_with("@humboldt.org.co"))>
-                            <#if restrictedResourcesForAllButIAvHUsers?has_content || restrictedResourcesForIAvHUsers?has_content >
-                                <#list (restrictedResourcesForAllButIAvHUsers + restrictedResourcesForIAvHUsers)?sort_by("shortname") as rR>		
-                                    <option value='${rR.shortname}'>${rR.shortname}</option> 
-                                </#list>
-                            </#if>
-                        </#if>
-                        <#if "${newUser!}"=="no" && user.email?ends_with("@humboldt.org.co") >
                             <#if restrictedResourcesForIAvHUsers?has_content >
-                                <#list restrictedResourcesForIAvHUsers?sort_by("shortname") as rR>		
-                                    <option value='${rR.shortname}'>${rR.shortname}</option> 
-                                </#list>
-                            </#if>			
+                                <#if restrictedResourcesForIAvHUsers?has_content >
+                                    <#list restrictedResourcesForIAvHUsers?sort_by("shortname") as rR>
+                                        <option value='${rR.shortname}'>${rR.shortname}</option> 
+                                    </#list>
+                                </#if>		
+                            </#if>
                         </#if>
                     </select>
                 </div>
